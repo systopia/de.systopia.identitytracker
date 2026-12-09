@@ -40,7 +40,7 @@ function identitytracker_civicrm_post($op, $objectName, $objectId, &$objectRef):
           2 => [CRM_Identitytracker_Configuration::TYPE_EXTERNAL, 'String'],
           3 => [$objectRef->external_identifier, 'String'],
         ]);
-        if ($exists === NULL || $exists === '') {
+        if ($exists === '0') {
           CRM_Core_DAO::executeQuery(CRM_Identitytracker_Configuration::getInsertSQL(), [
             1 => [$objectId, 'Integer'],
             2 => [CRM_Identitytracker_Configuration::TYPE_EXTERNAL, 'String'],
